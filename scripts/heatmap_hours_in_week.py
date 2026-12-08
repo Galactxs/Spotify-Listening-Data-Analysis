@@ -13,3 +13,7 @@ df = pd.concat((pd.read_json(f) for f in files), ignore_index=True)
 df["ts"] = pd.to_datetime(df["ts"], utc=True).dt.tz_convert("America/New_York") # convert UTC to my personal time zone
 df = df[df["ms_played"] > 30000] # remove skiped songs (played for under 30 seconds)
 df["minutes"] = df["ms_played"] / 60000 # create new minute column
+
+# create weekday and hour column
+df["weekday"] = df["ts"].dt.day_name()
+df["hour"] = df["ts"].dt.hour
