@@ -17,3 +17,11 @@ df["minutes"] = df["ms_played"] / 60000 # create new minute column
 # create weekday and hour column
 df["weekday"] = df["ts"].dt.day_name()
 df["hour"] = df["ts"].dt.hour
+
+# create grid
+order = ["Monday", "Tuesday", "Wednesday", "Thursday",
+         "Friday", "Saturday", "Sunday"]
+
+grid = (df.pivot_table(index="weekday", columns="hour", 
+                       values="minutes", aggfunc="sum", fill_value=0)
+                       .reindex(index=order, columns=range(24), fill_value=0)) # order weekdays in week order insted of alphabetical
