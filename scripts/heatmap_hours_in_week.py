@@ -8,6 +8,7 @@ import matplotlib.pyplot as plt
 # load data
 files = glob.glob("data/processed/Streaming_History_Audio_*.json")
 df = pd.concat((pd.read_json(f) for f in files), ignore_index=True)
+print("Files Found:", len(files)) # should return 7
 
 # clean up
 df["ts"] = pd.to_datetime(df["ts"], utc=True).dt.tz_convert("America/New_York") # convert UTC to my personal time zone
