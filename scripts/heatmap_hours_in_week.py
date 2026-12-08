@@ -1,1 +1,15 @@
 # Create heatmap detailing when I listen to music in a day
+
+import glob
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# load data
+files = glob.glob("data/Streaming_History_Audio_*.json")
+df = pd.concat((pd.read_json(f) for f in files), ignore_index=True)
+
+# clean up
+df["ts"] = pd.to_datetime(df["ts"], utc=True).dt.tz_convert("America/New_York") # convert UTC to my personal time zone
+df = df[df["ms_played"] > 30000] # remove skiped songs (played for under 30 seconds)
+df["minutes"] = df["ms_played"] / 60000 # create new minute column
