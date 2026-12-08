@@ -4,10 +4,9 @@ import glob
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
-import os
 
 # load data
-files = glob.glob("data/Streaming_History_Audio_*.json")
+files = glob.glob("data/processed/Streaming_History_Audio_*.json")
 df = pd.concat((pd.read_json(f) for f in files), ignore_index=True)
 
 # clean up
