@@ -4,6 +4,7 @@ import glob
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
+import os
 
 # load data
 files = glob.glob("data/Streaming_History_Audio_*.json")
@@ -25,3 +26,13 @@ order = ["Monday", "Tuesday", "Wednesday", "Thursday",
 grid = (df.pivot_table(index="weekday", columns="hour", 
                        values="minutes", aggfunc="sum", fill_value=0)
                        .reindex(index=order, columns=range(24), fill_value=0)) # order weekdays in week order insted of alphabetical
+
+# plot the heat map
+plt.figure(figsize=(14, 5))
+sns.heatmap(grid, cmap="Blues", linewidths=0.5, linecolor="white", cbar_kws={"label": "Minutes Listened"})
+plt.title("When I listen to music")
+plt.xlabel("Hour of the day")
+plt.ylabel("")
+plt.tight_layout()
+plt.savefig("Images/heatmap_hours_in_week.png", dpi= 200)
+plt.show()
